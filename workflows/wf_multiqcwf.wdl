@@ -21,7 +21,7 @@ workflow multiqcwf {
     }
 
     output {
-        Array[File] merged_qc_files = mergeqc.merged_qc_files
+        File multiqc_report = mergeqc.multiqc_report
     }
 
 
