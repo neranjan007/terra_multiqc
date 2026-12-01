@@ -1,0 +1,7 @@
+version: 1.2
+workflows:
+  - name: terra_multiqc
+    subclass: WDL
+    primaryDescriptorPath: /workflows/wf_multiqcwf.wdl
+    testParameterFiles:
+      - /files/empty.json
