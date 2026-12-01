@@ -3,7 +3,7 @@ version 1.0
 import "../tasks/task_mergeqc.wdl" as mergeqc
 
 
-workflow sra_prep {
+workflow multiqcwf {
 
     input {
         String terra_project_name
@@ -12,7 +12,7 @@ workflow sra_prep {
         Array[String] sample_names
     }
 
-    call mergeqc.mergeqc {
+    call mergeqc.merge_qc {
         input:
             terra_project_name = terra_project_name,
             workspace_name = workspace_name,
