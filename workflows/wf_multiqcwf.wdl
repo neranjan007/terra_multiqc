@@ -6,7 +6,8 @@ import "../tasks/task_mergeqc.wdl" as mergeqc
 workflow multiqcwf {
 
     input {
-        Array[File] fastqc_zips
+        Array[File] R1_fastqc_zips
+        Array[File] R2_fastqc_zips
     }
 
     # input {
@@ -18,7 +19,8 @@ workflow multiqcwf {
 
     call mergeqc.merge_qc {
         input:
-            fastqc_zips = fastqc_zips
+            R1_fastqc_zips = R1_fastqc_zips,
+            R2_fastqc_zips = R2_fastqc_zips
     }
 
 
