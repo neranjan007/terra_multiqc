@@ -9,6 +9,7 @@ task merge_qc {
         Array[File] R2_fastqc_zips
         # Directory where MultiQC writes the report and supporting files.
         String output_dir_name = "multiqc_output"
+        Boolean quast_postfix = false
         Array[File]? quast_repots 
         # CPU cores allocated to the task. 
         Int cpu = 8
@@ -21,21 +22,31 @@ task merge_qc {
     command <<<
         set -e
         # Pass all R1 and R2 FastQC ZIP files to MultiQC and set the output directory.
-        multiqc ~{sep=" " R1_fastqc_zips} ~{sep=" " R2_fastqc_zips} \
-            --outdir ~{output_dir_name}
+        # multiqc ~{sep=" " R1_fastqc_zips} ~{sep=" " R2_fastqc_zips} \
+        #     --outdir ~{output_dir_name}
     
-        quast_existing=()
-        for q in ~{sep=" " quast_repots}; do
-          if [ -f "$q" ] && [ -s "$q" ]; then
-          quast_existing+=("$q")
-          fi
-        done
+        # quast_existing=()
+        # for q in ~{sep=" " quast_repots}; do
+        #   if [ -f "$q" ] && [ -s "$q" ]; then
+        #   quast_existing+=("$q")
+        #   fi
+        # done
 
-        if [ ${quast_existing[@]} -gt 0 ]; then
-          multiqc --force "${quast_existing[@]}" \
-        --outdir ~{output_dir_name}
+        # if [ ${quast_existing[@]} -gt 0 ]; then
+        #   multiqc --force "${quast_existing[@]}" \
+        # --outdir ~{output_dir_name}
+        # else
+        #   echo "No valid QUAST reports found; skipping QUAST MultiQC."
+        # fi
+
+        if [[ "~{quast_postfix}" == "true" ]]; then
+            multiqc ~{sep=" " R1_fastqc_zips} ~{sep=" " R2_fastqc_zips} ~{sep=" " quast_repots}\
+            --outdir ~{output_dir_name}
+            echo " terra quast report is true"
         else
-          echo "No valid QUAST reports found; skipping QUAST MultiQC."
+            multiqc ~{sep=" " R1_fastqc_zips} ~{sep=" " R2_fastqc_zips} \
+            --outdir ~{output_dir_name}
+            echo " terra quast report is false"
         fi
 
     >>>

@@ -12,6 +12,7 @@ workflow multiqcwf {
         Array[File] R1_fastqc_zips
         # FastQC ZIP files produced from the R2 reads.
         Array[File] R2_fastqc_zips
+        Boolean? quast_postfix
         Array[File]? quast_repots
     }
 
@@ -21,6 +22,7 @@ workflow multiqcwf {
             #SampleName = SampleName,
             R1_fastqc_zips = R1_fastqc_zips,
             R2_fastqc_zips = R2_fastqc_zips,
+            quast_postfix = quast_postfix,
             quast_repots = quast_repots
     }
 
