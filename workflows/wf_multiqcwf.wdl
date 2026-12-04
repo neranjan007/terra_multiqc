@@ -12,7 +12,7 @@ workflow multiqcwf {
         Array[File] R1_fastqc_zips
         # FastQC ZIP files produced from the R2 reads.
         Array[File] R2_fastqc_zips
-        # Array[File]? quast_repots
+        Array[File]? quast_repots
     }
 
     # Merge the R1 and R2 FastQC ZIP files into a single MultiQC report.
@@ -21,7 +21,7 @@ workflow multiqcwf {
             #SampleName = SampleName,
             R1_fastqc_zips = R1_fastqc_zips,
             R2_fastqc_zips = R2_fastqc_zips,
-            # quast_repots = quast_repots
+            quast_repots = quast_repots
     }
 
 
