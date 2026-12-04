@@ -25,7 +25,7 @@ task merge_qc {
             --outdir ~{output_dir_name}
     
         quast_existing=()
-        for q in ~{sep=" " quast_files}; do
+        for q in ~{sep=" " quast_repots}; do
           if [ -f "$q" ] && [ -s "$q" ]; then
           quast_existing+=("$q")
           fi
