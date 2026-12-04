@@ -10,7 +10,7 @@ task merge_qc {
         # Directory where MultiQC writes the report and supporting files.
         String output_dir_name = "multiqc_output"
         Boolean quast_postfix = false
-        File yaml_config 
+        File? yaml_config 
         Array[File]? quast_reports 
         # CPU cores allocated to the task. 
         Int cpu = 8

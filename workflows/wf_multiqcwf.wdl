@@ -24,6 +24,7 @@ workflow multiqcwf {
             R1_fastqc_zips = R1_fastqc_zips,
             R2_fastqc_zips = R2_fastqc_zips,
             quast_postfix = quast_postfix,
+            yaml_config = yaml_config,
             quast_reports = quast_reports
     }
 
