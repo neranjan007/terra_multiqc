@@ -10,7 +10,7 @@ task merge_qc {
         # Directory where MultiQC writes the report and supporting files.
         String output_dir_name = "multiqc_output"
         Boolean quast_postfix = false
-        Array[File]? quast_repots 
+        Array[File]? quast_reports 
         # CPU cores allocated to the task. 
         Int cpu = 8
         # Container image containing MultiQC.
@@ -40,7 +40,7 @@ task merge_qc {
         # fi
 
         if [[ "~{quast_postfix}" == "true" ]]; then
-            multiqc ~{sep=" " R1_fastqc_zips} ~{sep=" " R2_fastqc_zips} ~{sep=" " quast_repots}\
+            multiqc ~{sep=" " R1_fastqc_zips} ~{sep=" " R2_fastqc_zips} ~{sep=" " quast_reports}\
             --outdir ~{output_dir_name}
             echo " terra quast report is true"
         else
