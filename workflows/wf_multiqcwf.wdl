@@ -14,6 +14,7 @@ workflow multiqcwf {
         Array[File] R2_fastqc_zips
         Boolean? quast_postfix
         Array[File]? quast_reports
+        File? yaml_config
     }
 
     # Merge the R1 and R2 FastQC ZIP files into a single MultiQC report.
