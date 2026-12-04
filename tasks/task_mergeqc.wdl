@@ -24,10 +24,7 @@ task merge_qc {
         multiqc ~{sep=" " R1_fastqc_zips} ~{sep=" " R2_fastqc_zips} \
             --outdir ~{output_dir_name}
         
-        # Only run MultiQC on QUAST reports if the optional array is provided and non-empty.
-        #~{if defined(quast_reports) && length(select_first([quast_reports])) > 0 then 
-        #  "multiqc --force " + sep(" ", select_first([quast_reports])) + " --outdir " + output_dir_name 
-        # else ""}
+
     >>>
 
     output {
