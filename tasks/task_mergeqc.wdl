@@ -9,7 +9,7 @@ task merge_qc {
         Array[File] R2_fastqc_zips
         # Directory where MultiQC writes the report and supporting files.
         String output_dir_name = "multiqc_output"
-        Array[File]? quast_repots 
+        #Array[File]? quast_repots 
         # CPU cores allocated to the task. 
         Int cpu = 8
         # Container image containing MultiQC.
