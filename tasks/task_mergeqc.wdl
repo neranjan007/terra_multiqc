@@ -40,7 +40,7 @@ task merge_qc {
         # fi
 
         if [[ "~{quast_postfix}" == "true" ]]; then
-            multiqc ~{sep=" " R1_fastqc_zips} ~{sep=" " R2_fastqc_zips} ~{sep=" " quast_reports}\
+            multiqc ~{sep=" " R1_fastqc_zips} ~{sep=" " R2_fastqc_zips} ~{sep=" " quast_reports} \
             --outdir ~{output_dir_name}
             echo " terra quast report is true"
         else
