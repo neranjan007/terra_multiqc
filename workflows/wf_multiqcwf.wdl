@@ -20,7 +20,8 @@ workflow multiqcwf {
         input:
             SampleName = SampleName,
             R1_fastqc_zips = R1_fastqc_zips,
-            R2_fastqc_zips = R2_fastqc_zips
+            R2_fastqc_zips = R2_fastqc_zips,
+            quast_repots = quast_repots
     }
 
 
